@@ -60,8 +60,8 @@ export function Navbar() {
             onClick={toggleLocale}
             aria-label={
               locale === 'pt'
-                ? 'Alterar idioma para inglês'
-                : 'Switch language to Brazilian Portuguese'
+                ? 'PT-BR — Alterar idioma para inglês'
+                : 'EN — Switch language to Brazilian Portuguese'
             }
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900/90 px-2.5 py-1.5 font-mono text-xs font-medium text-slate-200 transition-colors hover:border-sky-400/60 hover:text-sky-300 cursor-pointer"
           >

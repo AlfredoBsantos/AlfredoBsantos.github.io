@@ -178,7 +178,7 @@ export function Hero() {
                     }`}
                   >
                     <span className="flex items-center gap-2.5">
-                      <span className="text-slate-500" aria-hidden="true">
+                      <span className="text-slate-400" aria-hidden="true">
                         {isChild ? '└──' : '├──'}
                       </span>
                       <span className={`h-2 w-2 rounded-full ${styles.dot}`} aria-hidden="true" />

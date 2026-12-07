@@ -50,7 +50,8 @@ export function ScrambleText({ text, className = '' }: ScrambleTextProps) {
   }, [text, prefersReducedMotion]);
 
   return (
-    <span className={className} aria-label={text}>
+    <span className={className}>
+      <span className="sr-only">{text}</span>
       <span aria-hidden="true">{display}</span>
     </span>
   );
