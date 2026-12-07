@@ -1,0 +1,16 @@
+{
+  "name": "Alfredo’s Software — Portfólio Técnico e Produtos",
+  "short_name": "Alfredo’s Software",
+  "description": "Plataformas SaaS, agentes inteligentes e automação para operações reais por Alfredo Santos.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080D1A",
+  "theme_color": "#080D1A",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

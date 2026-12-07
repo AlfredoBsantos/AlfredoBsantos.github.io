@@ -1,0 +1,22 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dependencies & Build
+node_modules
+dist
+dist-ssr
+*.local
+
+# Tests & Playwright artifacts
+test-results
+playwright-report
+e2e/screenshots
+.lighthouse
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store

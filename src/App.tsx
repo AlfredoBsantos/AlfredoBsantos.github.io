@@ -1,0 +1,54 @@
+import { MotionConfig } from 'framer-motion';
+import { Suspense, lazy } from 'react';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { Footer } from './components/Footer';
+import { Navbar } from './components/Navbar';
+import { FloatingDock } from './components/originkit/FloatingDock';
+import { LanguageProvider } from './i18n/LanguageContext';
+import { HomePage } from './pages/HomePage';
+
+const ProjectDetailPage = lazy(() =>
+  import('./pages/ProjectDetailPage').then((m) => ({ default: m.ProjectDetailPage }))
+);
+const LogScopePage = lazy(() =>
+  import('./pages/LogScopePage').then((m) => ({ default: m.LogScopePage }))
+);
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
+);
+
+export function AppRoutes() {
+  return (
+    <div className="min-h-screen overflow-x-clip bg-[#080D1A] text-slate-100">
+      <Navbar />
+      <Suspense
+        fallback={
+          <div className="flex min-h-[50vh] items-center justify-center font-mono text-xs text-slate-400">
+            Carregando...
+          </div>
+        }
+      >
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/projetos/:slug" element={<ProjectDetailPage />} />
+          <Route path="/logscope" element={<LogScopePage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </Suspense>
+      <Footer />
+      <FloatingDock />
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <LanguageProvider>
+        <BrowserRouter>
+          <AppRoutes />
+        </BrowserRouter>
+      </LanguageProvider>
+    </MotionConfig>
+  );
+}
