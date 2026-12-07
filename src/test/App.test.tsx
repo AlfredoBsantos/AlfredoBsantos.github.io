@@ -89,4 +89,19 @@ describe('Alfredo’s Software Portfolio', () => {
     expect(parsed[0].service).toBe('db-pool');
     expect(parsed[0].signature).toContain('tenant=<TENANT>');
   });
+
+  it('renders ML Lab Tech Dreamcore previews and only mounts Streamlit iframe with dark_theme after click', () => {
+    renderAt('/');
+    expect(screen.getByRole('heading', { name: 'Data Greenhouse' })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /California Dream Predictor/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /Blockchain Night Terminal/i })).toBeInTheDocument();
+
+    // Iframe must NOT be mounted before clicking launch
+    expect(screen.queryByTitle(/Data Greenhouse — Alfredo ML Lab/i)).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Carregar Data Greenhouse/i }));
+    const iframe = screen.getByTitle(/Data Greenhouse — Alfredo ML Lab/i);
+    expect(iframe).toBeInTheDocument();
+    expect(iframe.getAttribute('src')).toContain('?embed=true&embed_options=dark_theme');
+  });
 });

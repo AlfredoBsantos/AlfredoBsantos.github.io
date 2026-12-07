@@ -10,6 +10,7 @@ Este documento registra todos os recursos visuais e demonstrativos publicados no
 | `public/og-image.png` | Alfredo’s Software | N/A (banner institucional 1200×630) | Sim | Gerado especificamente para a marca | Contém apenas nome da marca, stack geral e URL pública. |
 | Mockups interativos (`ProductsSection.tsx`) | Pizza SaaS, AlfredoRH, Dark Bots, DarkAgentBot | Sim (100% fictícios: `pizzaria-exemplo-demo`, `#DEMO-104`, `M. Silva (Demo)`) | Sim | Autoral (React/Tailwind) | Nenhum código privado, telefone real, pedido real, cliente real ou endpoint interno exposto. |
 | `LogScope — Log Analysis Lab` (`LogScopeLab.tsx`) | Projeto público independente | Sim (100% logs sintéticos) | Sim | Autoral (TypeScript/React) | Desenvolvido do zero; sem qualquer vínculo com código, telas, logs ou dados internos de terceiros. |
+| `public/ml-lab/{data-greenhouse,california-dream,blockchain-night}-preview.png` | `alfredo-ml-lab` | Sim / Dados públicos históricos | Sim | Capturas autorais da aplicação Streamlit local | Nenhuma credencial, carteira ou dado privado; imagens externas sem licença do Iris foram removidas. |
 
 ## 2. Recursos Integrados via Repositório Externo (`AutoriaGame` — TADSgraça Adventure)
 

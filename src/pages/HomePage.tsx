@@ -5,6 +5,7 @@ import { ExperienceSection } from '../components/ExperienceSection';
 import { GameSection } from '../components/GameSection';
 import { Hero } from '../components/Hero';
 import { LogScopeLab } from '../components/LogScopeLab';
+import { MLLabSection } from '../components/MLLabSection';
 import { ProductsSection } from '../components/ProductsSection';
 import { ProjectsSection } from '../components/ProjectsSection';
 import { TechStackSection } from '../components/TechStackSection';
@@ -25,6 +26,7 @@ export function HomePage() {
       <Hero />
       <ProductsSection />
       <ProjectsSection />
+      <MLLabSection />
 
       {/* Embedded preview of LogScope Lab right after Projects */}
       <section aria-label="LogScope Preview" className="border-b border-slate-800/80 py-16">

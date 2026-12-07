@@ -8,6 +8,21 @@ export const SITE_CONFIG = {
   autoriaGameEmbedUrl:
     (import.meta.env.VITE_AUTORIA_GAME_URL as string | undefined) || '/AutoriaGame/',
   autoriaGamePublicUrl: 'https://alfredobsantos.github.io/AutoriaGame/',
+  mlLab: {
+    repoUrl: 'https://github.com/AlfredoBsantos/alfredo-ml-lab',
+    // Configurável via VITE_ML_LAB_URL (ex: https://alfredo-ml-lab.streamlit.app)
+    appBaseUrl:
+      (import.meta.env.VITE_ML_LAB_URL as string | undefined) ||
+      'https://alfredo-ml-lab.streamlit.app',
+    embedQuery: '?embed=true&embed_options=dark_theme',
+    repos: {
+      phase1: 'https://github.com/AlfredoBsantos/arbitragem-kafka-ia',
+      phase2: 'https://github.com/AlfredoBsantos/sniper-bot-ecosystem',
+      phase3to6: 'https://github.com/AlfredoBsantos/Projeto_Final_ML',
+      iris: 'https://github.com/AlfredoBsantos/iris-streamlit-deploy-1',
+      housing: 'https://github.com/AlfredoBsantos/Questao2_Housing',
+    },
+  },
   legal: {
     darkAgentBotHome: 'https://alfredobsantos.github.io/darkagentbot-legal/',
     darkAgentBotTerms: 'https://alfredobsantos.github.io/darkagentbot-legal/terms.html',
