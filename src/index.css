@@ -19,53 +19,137 @@
 }
 
 html {
-  background-color: var(--bg-primary);
+  background-color: #5eaad0;
   color: #f8fafc;
   font-family: var(--font-sans);
 }
 
-/* Technical blueprint grid background */
-.bg-tech-grid {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
-  background-size: 40px 40px;
+.pixel-art {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
 }
 
-.bg-pixel-grid {
-  background-image:
-    linear-gradient(to right, rgba(224, 248, 120, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(224, 248, 120, 0.08) 1px, transparent 1px);
-  background-size: 16px 16px;
+/* Retro OS Window bevels */
+.retro-bevel-nature {
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.85),
+    inset -2px -2px 0 rgba(164, 160, 134, 0.75),
+    6px 6px 0 rgba(24, 40, 28, 0.28);
 }
 
-/* Subtle CRT scanline overlay for arcade section */
-.arcade-scanlines {
+.retro-bevel-roots {
+  box-shadow:
+    inset 2px 2px 0 rgba(185, 216, 220, 0.18),
+    inset -2px -2px 0 rgba(6, 12, 16, 0.65),
+    6px 6px 0 rgba(4, 9, 14, 0.45);
+}
+
+.retro-bevel-cyber {
+  box-shadow:
+    inset 2px 2px 0 rgba(56, 189, 248, 0.22),
+    inset -2px -2px 0 rgba(4, 8, 18, 0.72),
+    0 12px 32px rgba(4, 10, 24, 0.55);
+}
+
+/* Subtle CRT scanlines */
+.crt-scanlines {
   background-image: repeating-linear-gradient(
     to bottom,
-    rgba(255, 255, 255, 0.025) 0px,
-    rgba(255, 255, 255, 0.025) 1px,
+    rgba(0, 0, 0, 0.14) 0px,
+    rgba(0, 0, 0, 0.14) 1px,
     transparent 1px,
-    transparent 4px
+    transparent 3px
   );
 }
 
-/* Tech stack marquee animation */
-@keyframes marquee-scroll {
-  from {
-    transform: translateX(0);
+/* CRT Power-On animation */
+@keyframes crt-power-on {
+  0% {
+    transform: scaleX(0.05) scaleY(0.02);
+    opacity: 1;
+    background: #ffffff;
   }
-  to {
-    transform: translateX(-50%);
+  45% {
+    transform: scaleX(1) scaleY(0.03);
+    opacity: 1;
+    background: #dff8ff;
+  }
+  80% {
+    transform: scaleX(1) scaleY(1);
+    opacity: 0.75;
+    background: #dff8ff;
+  }
+  100% {
+    transform: scaleX(1) scaleY(1);
+    opacity: 0;
+    background: transparent;
   }
 }
 
-.animate-marquee {
-  animation: marquee-scroll 36s linear infinite;
+.animate-crt-boot {
+  animation: crt-power-on 480ms ease-out forwards;
 }
 
-.animate-marquee:hover {
-  animation-play-state: paused;
+/* Slow ambient cloud drift */
+@keyframes cloud-drift-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(26px, 0, 0);
+  }
+}
+
+@keyframes cloud-drift-reverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-22px, 0, 0);
+  }
+}
+
+.animate-cloud-slow {
+  animation: cloud-drift-slow 24s ease-in-out infinite;
+}
+
+.animate-cloud-reverse {
+  animation: cloud-drift-reverse 30s ease-in-out infinite;
+}
+
+/* Subtle firefly float */
+@keyframes firefly-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.92);
+    opacity: 0.25;
+  }
+  35% {
+    transform: translate3d(12px, -14px, 0) scale(1.08);
+    opacity: 0.95;
+  }
+  70% {
+    transform: translate3d(-8px, -22px, 0) scale(0.98);
+    opacity: 0.55;
+  }
+}
+
+.animate-firefly {
+  animation: firefly-float var(--ff-dur, 7s) ease-in-out infinite;
+  animation-delay: var(--ff-delay, 0s);
+}
+
+/* Tech pulse for luminous roots/signs */
+@keyframes soft-neon-pulse {
+  0%, 100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-neon-pulse {
+  animation: soft-neon-pulse 4s ease-in-out infinite;
 }
 
 /* Focus ring accessibility */
@@ -80,7 +164,11 @@ html {
     scroll-behavior: auto !important;
   }
 
-  .animate-marquee {
+  .animate-cloud-slow,
+  .animate-cloud-reverse,
+  .animate-firefly,
+  .animate-neon-pulse,
+  .animate-crt-boot {
     animation: none !important;
   }
 

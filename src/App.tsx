@@ -1,9 +1,9 @@
-import { MotionConfig } from 'framer-motion';
+import { LazyMotion, MotionConfig, domAnimation } from 'framer-motion';
 import { Suspense, lazy } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
-import { FloatingDock } from './components/originkit/FloatingDock';
+import { Taskbar } from './components/os/Taskbar';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { HomePage } from './pages/HomePage';
 
@@ -19,7 +19,7 @@ const NotFoundPage = lazy(() =>
 
 export function AppRoutes() {
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#080D1A] text-slate-100">
+    <div className="min-h-screen overflow-x-clip bg-[#080D1A] pb-12 text-slate-100">
       <Navbar />
       <Suspense
         fallback={
@@ -36,19 +36,21 @@ export function AppRoutes() {
         </Routes>
       </Suspense>
       <Footer />
-      <FloatingDock />
+      <Taskbar />
     </div>
   );
 }
 
 export default function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <LanguageProvider>
-        <BrowserRouter>
-          <AppRoutes />
-        </BrowserRouter>
-      </LanguageProvider>
-    </MotionConfig>
+    <LazyMotion features={domAnimation}>
+      <MotionConfig reducedMotion="user">
+        <LanguageProvider>
+          <BrowserRouter>
+            <AppRoutes />
+          </BrowserRouter>
+        </LanguageProvider>
+      </MotionConfig>
+    </LazyMotion>
   );
 }

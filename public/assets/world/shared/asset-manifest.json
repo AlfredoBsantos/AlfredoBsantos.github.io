@@ -1,0 +1,228 @@
+{
+  "version": "1.0",
+  "assets": [
+    {
+      "path": "/assets/world/sky/sky-background.webp",
+      "source": "media_1796747540077_b1371b63.jpg",
+      "purpose": "Region 1 Sky Islands main scene with avatar and 3 mascots",
+      "format": "WEBP",
+      "width": 1024,
+      "height": 576,
+      "transparent": false,
+      "bytes": 249294
+    },
+    {
+      "path": "/assets/world/surface/crt-scene.webp",
+      "source": "media_1796747538165_98e862fa.jpg",
+      "purpose": "Region 2 Surface CRT Game Station main artwork",
+      "format": "WEBP",
+      "width": 1024,
+      "height": 768,
+      "transparent": false,
+      "bytes": 222670
+    },
+    {
+      "path": "/assets/world/underground/cyberpunk-city.webp",
+      "source": "media_1796747540258_3be00d59.jpg",
+      "purpose": "Region 4 Underground Cyberpunk City with neon signs",
+      "format": "WEBP",
+      "width": 1024,
+      "height": 576,
+      "transparent": false,
+      "bytes": 257216
+    },
+    {
+      "path": "/assets/world/sky/cloud-01.png",
+      "source": "media_1796747539865_b8a30d55.png",
+      "purpose": "Large volumetric cloud (foreground/midground)",
+      "format": "PNG",
+      "width": 594,
+      "height": 353,
+      "transparent": true,
+      "bytes": 182245
+    },
+    {
+      "path": "/assets/world/sky/cloud-02.png",
+      "source": "media_1796747539865_b8a30d55.png",
+      "purpose": "Medium wide sky cloud (distant)",
+      "format": "PNG",
+      "width": 436,
+      "height": 170,
+      "transparent": true,
+      "bytes": 67929
+    },
+    {
+      "path": "/assets/world/sky/cloud-03.png",
+      "source": "media_1796747539865_b8a30d55.png",
+      "purpose": "Medium fluffy cloud (midground)",
+      "format": "PNG",
+      "width": 479,
+      "height": 216,
+      "transparent": true,
+      "bytes": 101414
+    },
+    {
+      "path": "/assets/world/sky/cloud-04.png",
+      "source": "media_1796747539865_b8a30d55.png",
+      "purpose": "Wide low horizon cloud",
+      "format": "PNG",
+      "width": 656,
+      "height": 208,
+      "transparent": true,
+      "bytes": 113217
+    },
+    {
+      "path": "/assets/world/sky/cloud-05.png",
+      "source": "media_1796747539865_b8a30d55.png",
+      "purpose": "Small distant drifting cloud",
+      "format": "PNG",
+      "width": 195,
+      "height": 86,
+      "transparent": true,
+      "bytes": 20531
+    },
+    {
+      "path": "/assets/world/sky/hero-island.png",
+      "source": "media_1796747540450_e6fcd692.jpg",
+      "purpose": "Independent floating hero island with avatar & mascots",
+      "format": "PNG",
+      "width": 581,
+      "height": 441,
+      "transparent": true,
+      "bytes": 377167
+    },
+    {
+      "path": "/assets/world/surface/firefly-yellow.png",
+      "source": "media_1796747540450_e6fcd692.jpg",
+      "purpose": "Luminous yellow pixel firefly sprite",
+      "format": "PNG",
+      "width": 51,
+      "height": 45,
+      "transparent": true,
+      "bytes": 5701
+    },
+    {
+      "path": "/assets/world/surface/firefly-green.png",
+      "source": "media_1796747540450_e6fcd692.jpg",
+      "purpose": "Luminous green pixel firefly sprite",
+      "format": "PNG",
+      "width": 34,
+      "height": 37,
+      "transparent": true,
+      "bytes": 3394
+    },
+    {
+      "path": "/assets/world/roots/natural-root-01.png",
+      "source": "media_1796747540450_e6fcd692.jpg",
+      "purpose": "Large branching natural root cluster",
+      "format": "PNG",
+      "width": 213,
+      "height": 235,
+      "transparent": true,
+      "bytes": 71851
+    },
+    {
+      "path": "/assets/world/roots/hanging-vine-01.png",
+      "source": "media_1796747540450_e6fcd692.jpg",
+      "purpose": "Long hanging green pixel vine",
+      "format": "PNG",
+      "width": 64,
+      "height": 206,
+      "transparent": true,
+      "bytes": 18369
+    },
+    {
+      "path": "/assets/world/roots/natural-root-02.png",
+      "source": "media_1796747540450_e6fcd692.jpg",
+      "purpose": "Medium natural root with leafy crown",
+      "format": "PNG",
+      "width": 88,
+      "height": 221,
+      "transparent": true,
+      "bytes": 28832
+    },
+    {
+      "path": "/assets/world/roots/natural-root-03.png",
+      "source": "media_1796747540450_e6fcd692.jpg",
+      "purpose": "Vertical tapering natural root",
+      "format": "PNG",
+      "width": 78,
+      "height": 207,
+      "transparent": true,
+      "bytes": 27757
+    },
+    {
+      "path": "/assets/world/underground/techno-root-01.png",
+      "source": "media_1796747540450_e6fcd692.jpg",
+      "purpose": "Roots intertwined with cyan glowing cables",
+      "format": "PNG",
+      "width": 219,
+      "height": 239,
+      "transparent": true,
+      "bytes": 72634
+    },
+    {
+      "path": "/assets/world/underground/techno-root-02.png",
+      "source": "media_1796747540450_e6fcd692.jpg",
+      "purpose": "Root with violet glowing conduit",
+      "format": "PNG",
+      "width": 110,
+      "height": 227,
+      "transparent": true,
+      "bytes": 36864
+    },
+    {
+      "path": "/assets/world/underground/techno-root-03.png",
+      "source": "media_1796747540450_e6fcd692.jpg",
+      "purpose": "Cyberpunk root module with cyan & violet fibers",
+      "format": "PNG",
+      "width": 198,
+      "height": 227,
+      "transparent": true,
+      "bytes": 66439
+    },
+    {
+      "path": "/assets/world/surface/crt-foreground.png",
+      "source": "media_1796747538165_98e862fa.jpg",
+      "purpose": "Foreground foliage layer overlapping CRT bezel",
+      "format": "PNG",
+      "width": 1024,
+      "height": 768,
+      "transparent": true,
+      "bytes": 52677
+    }
+  ],
+  "interactiveCoordinates": {
+    "crtScreen": {
+      "imageWidth": 1024,
+      "imageHeight": 768,
+      "leftPct": 35.8,
+      "topPct": 35.2,
+      "widthPct": 24.4,
+      "heightPct": 27.6,
+      "rotateDeg": -1.4,
+      "skewXDeg": -1.8,
+      "borderRadius": "10px"
+    },
+    "cyberpunkHotspots": {
+      "mlLab": {
+        "leftPct": 78.2,
+        "topPct": 41.8,
+        "widthPct": 16.4,
+        "heightPct": 13.5
+      },
+      "logscope": {
+        "leftPct": 79.4,
+        "topPct": 57.5,
+        "widthPct": 15.6,
+        "heightPct": 12.2
+      },
+      "projetos": {
+        "leftPct": 79.8,
+        "topPct": 70.6,
+        "widthPct": 15.4,
+        "heightPct": 11.4
+      }
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { LazyMotion, domAnimation } from 'framer-motion';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
@@ -9,11 +10,13 @@ import { LanguageProvider } from '../i18n/LanguageContext';
 function renderAt(route = '/') {
   window.localStorage.clear();
   return render(
-    <LanguageProvider>
-      <MemoryRouter initialEntries={[route]}>
-        <AppRoutes />
-      </MemoryRouter>
-    </LanguageProvider>
+    <LazyMotion features={domAnimation}>
+      <LanguageProvider>
+        <MemoryRouter initialEntries={[route]}>
+          <AppRoutes />
+        </MemoryRouter>
+      </LanguageProvider>
+    </LazyMotion>
   );
 }
 
@@ -30,8 +33,8 @@ describe('Alfredo’s Software Portfolio', () => {
 
   it('switches language between PT-BR and EN', () => {
     renderAt('/');
-    const langBtn = screen.getByRole('button', { name: /Alterar idioma para inglês/i });
-    fireEvent.click(langBtn);
+    const langBtns = screen.getAllByRole('button', { name: /Alterar idioma para inglês/i });
+    fireEvent.click(langBtns[0]);
     expect(
       screen.getByRole('heading', { name: /Software and automation built for real operations\./i })
     ).toBeInTheDocument();
@@ -55,21 +58,32 @@ describe('Alfredo’s Software Portfolio', () => {
     expect(screen.getByText(/Produto do ecossistema Dark Bots/i)).toBeInTheDocument();
   });
 
-  it('activates TADSgraça Adventure iframe on demand and shows full team credits', () => {
+  it('activates TADSgraça Adventure iframe on demand inside CRT and shows full team credits', () => {
     renderAt('/');
     // Iframe should NOT be loaded before clicking play
     expect(screen.queryByTitle(/TADSgraça Adventure/i)).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /Ativar e Jogar Agora/i }));
+    const playBtns = screen.getAllByRole('button', { name: /Ativar e Jogar Agora/i });
+    fireEvent.click(playBtns[0]);
     const iframe = screen.getByTitle(/TADSgraça Adventure/i);
     expect(iframe).toBeInTheDocument();
     expect(iframe.getAttribute('src')).toBe(SITE_CONFIG.autoriaGameEmbedUrl);
 
     fireEvent.click(screen.getByRole('button', { name: /Créditos da equipe/i }));
-    expect(screen.getByText('Leandro Moura')).toBeInTheDocument();
-    expect(screen.getByText('Allefe Felipe')).toBeInTheDocument();
-    expect(screen.getByText('Alfredo Santos')).toBeInTheDocument();
-    expect(screen.getByText('Lucas Emanoel')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Leandro Moura' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Allefe Felipe' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Alfredo Santos' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Lucas Emanoel' })).toBeInTheDocument();
+  });
+
+  it('renders Underground Cyberpunk City interactive neon sign hotspots and Retro Taskbar Start menu', () => {
+    renderAt('/');
+    expect(screen.getByRole('button', { name: /Abrir distrito ML Lab/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Abrir LogScope/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Abrir Projetos Técnicos/i })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /START/i }));
+    expect(screen.getByRole('dialog', { name: /Menu principal ALFREDO\.OS/i })).toBeInTheDocument();
   });
 
   it('renders dedicated project case study routes', async () => {
