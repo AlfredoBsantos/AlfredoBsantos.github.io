@@ -152,6 +152,206 @@ html {
   animation: soft-neon-pulse 4s ease-in-out infinite;
 }
 
+/* Checkpoint C.2 — GPU-composited Ambient Animations (isolated from C.1 --parallax-y) */
+@keyframes world-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, var(--amb-amp, -6px), 0);
+  }
+}
+
+@keyframes world-cloud-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(var(--amb-amp, 18px), 0, 0);
+  }
+}
+
+@keyframes world-sway {
+  0%, 100% {
+    transform: rotate(calc(var(--amb-deg, 1.2deg) * -1));
+  }
+  50% {
+    transform: rotate(var(--amb-deg, 1.2deg));
+  }
+}
+
+@keyframes world-mist-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.76;
+  }
+  50% {
+    transform: translate3d(var(--amb-amp, 14px), 0, 0);
+    opacity: 0.98;
+  }
+}
+
+@keyframes world-crystal-pulse {
+  0%, 100% {
+    opacity: 0.88;
+    filter: drop-shadow(0 0 3px var(--amb-tint, rgba(56, 189, 248, 0.35)));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 10px var(--amb-tint, rgba(56, 189, 248, 0.82)));
+  }
+}
+
+@keyframes world-particle-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.9);
+    opacity: 0.25;
+  }
+  40% {
+    transform: translate3d(var(--amb-dx, 10px), var(--amb-amp, -12px), 0) scale(1.06);
+    opacity: 0.95;
+  }
+  75% {
+    transform: translate3d(calc(var(--amb-dx, 10px) * -0.45), calc(var(--amb-amp, -12px) * 1.25), 0) scale(0.96);
+    opacity: 0.55;
+  }
+}
+
+@keyframes world-petal-fall {
+  0% {
+    transform: translate3d(0, -6px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.92;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(var(--amb-dx, 24px), var(--amb-amp, 38px), 0) rotate(135deg);
+    opacity: 0;
+  }
+}
+
+@keyframes world-waterfall-flow {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 64px;
+  }
+}
+
+@keyframes world-cable-energy {
+  0% {
+    background-position: 0 0;
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 0.96;
+  }
+  100% {
+    background-position: 0 48px;
+    opacity: 0.42;
+  }
+}
+
+@keyframes world-neon-pulse {
+  0%, 100% {
+    opacity: 0.32;
+  }
+  50% {
+    opacity: 0.82;
+  }
+}
+
+@keyframes world-crt-sheen {
+  0%, 100% {
+    transform: translate3d(-120%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+  16% {
+    opacity: 0.12;
+  }
+  44% {
+    transform: translate3d(170%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.world-ambient-anim {
+  animation-play-state: running;
+}
+
+.world-ambient-float {
+  animation: world-float var(--amb-dur, 8s) ease-in-out var(--amb-delay, 0s) infinite;
+}
+
+.world-ambient-cloud-drift {
+  animation: world-cloud-drift var(--amb-dur, 70s) ease-in-out var(--amb-delay, 0s) infinite;
+}
+
+.world-ambient-sway,
+.world-ambient-cable-sway {
+  transform-origin: var(--amb-origin, bottom center);
+  animation: world-sway var(--amb-dur, 7s) ease-in-out var(--amb-delay, 0s) infinite;
+}
+
+.world-ambient-mist-drift {
+  animation: world-mist-drift var(--amb-dur, 18s) ease-in-out var(--amb-delay, 0s) infinite;
+}
+
+.world-ambient-crystal-pulse {
+  animation: world-crystal-pulse var(--amb-dur, 5s) ease-in-out var(--amb-delay, 0s) infinite;
+}
+
+.world-ambient-particle-drift {
+  animation: world-particle-drift var(--amb-dur, 7s) ease-in-out var(--amb-delay, 0s) infinite;
+}
+
+.world-ambient-petal-fall {
+  animation: world-petal-fall var(--amb-dur, 8s) ease-in-out var(--amb-delay, 0s) infinite;
+}
+
+.world-ambient-waterfall-flow {
+  animation: world-waterfall-flow var(--amb-dur, 2.2s) linear var(--amb-delay, 0s) infinite;
+}
+
+.world-ambient-cable-energy {
+  animation: world-cable-energy var(--amb-dur, 2.8s) linear var(--amb-delay, 0s) infinite;
+}
+
+.world-ambient-neon-pulse {
+  animation: world-neon-pulse var(--amb-dur, 4.2s) ease-in-out var(--amb-delay, 0s) infinite;
+}
+
+.world-ambient-crt-sheen {
+  animation: world-crt-sheen var(--amb-dur, 9s) ease-in-out var(--amb-delay, 1s) infinite;
+}
+
+[data-ambient-enabled="false"] .world-ambient-anim,
+[data-region-active="false"] .world-ambient-anim {
+  animation-play-state: paused !important;
+}
+
+[data-ambient-enabled="false"] .world-ambient-fx {
+  opacity: 0 !important;
+  animation-play-state: paused !important;
+}
+
+/* Compact spacing when existing sections are hosted inside RetroOSWindow */
+.os-section-embed > section {
+  padding-top: 1.25rem !important;
+  padding-bottom: 1.25rem !important;
+  border-bottom-width: 0 !important;
+}
+
+.os-section-embed > section > div {
+  padding-left: 1rem !important;
+  padding-right: 1rem !important;
+}
+
 /* Focus ring accessibility */
 :focus-visible {
   outline: 2px solid #38bdf8;
@@ -168,7 +368,9 @@ html {
   .animate-cloud-reverse,
   .animate-firefly,
   .animate-neon-pulse,
-  .animate-crt-boot {
+  .animate-crt-boot,
+  .world-ambient-anim,
+  .world-ambient-fx {
     animation: none !important;
   }
 

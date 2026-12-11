@@ -1,28 +1,31 @@
 import { useEffect } from 'react';
-import { CRTGameStation } from '../components/world/CRTGameStation';
-import { RootsTransition } from '../components/world/RootsTransition';
-import { SkyIslands } from '../components/world/SkyIslands';
-import { SkyToSurface } from '../components/world/SkyToSurface';
-import { UndergroundCity } from '../components/world/UndergroundCity';
+import { useSearchParams } from 'react-router-dom';
+import { WorldPureCanvas } from '../components/world/WorldPureCanvas';
+import { WorldEngine } from '../world/WorldEngine';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export function HomePage() {
   const { locale } = useLanguage();
+  const [searchParams] = useSearchParams();
+  const worldParam = searchParams.get('world');
+  const isClassicFallback = worldParam === 'classic' || worldParam === 'v1';
 
   useEffect(() => {
     document.title =
       locale === 'pt'
-        ? 'ALFREDO.OS | Alfredo’s Software — SaaS, Backend, Automação e IA'
-        : 'ALFREDO.OS | Alfredo’s Software — SaaS, Backend, Automation & AI';
+        ? 'ALFREDO.OS | A World Beneath the Code'
+        : 'ALFREDO.OS | A World Beneath the Code';
   }, [locale]);
 
   return (
     <main id="conteudo-principal">
-      <SkyIslands />
-      <SkyToSurface />
-      <CRTGameStation />
-      <RootsTransition />
-      <UndergroundCity />
+      {isClassicFallback ? (
+        <WorldPureCanvas />
+      ) : (
+        <WorldEngine
+          enabledRegions={['sky-islands', 'sky-descent', 'surface', 'roots', 'underground-city']}
+        />
+      )}
     </main>
   );
 }
