@@ -1,0 +1,127 @@
+import type { WorldAssetNode, WorldRegionId } from '../types';
+import type { OSWindowConfig, OSWindowId } from './types';
+
+export const OS_WINDOW_CONFIGS: Record<OSWindowId, OSWindowConfig> = {
+  welcome: {
+    id: 'welcome',
+    title: {
+      pt: 'ALFREDO.OS — A World Beneath the Code',
+      en: 'ALFREDO.OS — A World Beneath the Code',
+    },
+    shortLabel: { pt: 'ALFREDO.OS', en: 'ALFREDO.OS' },
+    variant: 'nature',
+    defaultWidth: 460,
+    defaultHeight: 435,
+    regionId: 'sky-islands',
+    regionAnchor: 'inicio',
+  },
+  about: {
+    id: 'about',
+    title: { pt: 'Sobre Mim — Alfredo Santos', en: 'About Me — Alfredo Santos' },
+    shortLabel: { pt: 'Sobre', en: 'About' },
+    variant: 'nature',
+    defaultWidth: 760,
+    defaultHeight: 520,
+    regionId: 'sky-islands',
+    regionAnchor: 'sobre',
+  },
+  projects: {
+    id: 'projects',
+    title: { pt: 'Projetos & Arquitetura', en: 'Projects & Case Studies' },
+    shortLabel: { pt: 'Projetos', en: 'Projects' },
+    variant: 'cyber',
+    defaultWidth: 840,
+    defaultHeight: 560,
+    regionId: 'underground-city',
+    regionAnchor: 'projetos',
+  },
+  products: {
+    id: 'products',
+    title: { pt: 'Produtos & SaaS', en: 'Products & SaaS' },
+    shortLabel: { pt: 'Produtos', en: 'Products' },
+    variant: 'cyber',
+    defaultWidth: 840,
+    defaultHeight: 560,
+    regionId: 'underground-city',
+    regionAnchor: 'produtos',
+  },
+  'ml-lab': {
+    id: 'ml-lab',
+    title: { pt: 'ML LAB — Modelos Reais', en: 'ML LAB — Live Models' },
+    shortLabel: { pt: 'ML LAB', en: 'ML LAB' },
+    variant: 'cyber',
+    defaultWidth: 860,
+    defaultHeight: 580,
+    regionId: 'underground-city',
+    regionAnchor: 'ml-lab',
+  },
+  logscope: {
+    id: 'logscope',
+    title: { pt: 'LOGSCOPE — Análise de Logs', en: 'LOGSCOPE — Log Analyzer' },
+    shortLabel: { pt: 'LOGSCOPE', en: 'LOGSCOPE' },
+    variant: 'cyber',
+    defaultWidth: 860,
+    defaultHeight: 580,
+    regionId: 'underground-city',
+    regionAnchor: 'logscope',
+  },
+  'crt-game': {
+    id: 'crt-game',
+    title: { pt: 'TADSgraça Adventure — Estação CRT', en: 'TADSgraça Adventure — CRT Station' },
+    shortLabel: { pt: 'CRT Game', en: 'CRT Game' },
+    variant: 'roots',
+    defaultWidth: 460,
+    defaultHeight: 380,
+    regionId: 'surface',
+    regionAnchor: 'jogo',
+  },
+  experience: {
+    id: 'experience',
+    title: { pt: 'Trajetória Profissional & Formação', en: 'Experience & Education' },
+    shortLabel: { pt: 'Trajetória', en: 'Experience' },
+    variant: 'roots',
+    defaultWidth: 780,
+    defaultHeight: 540,
+    regionId: 'roots',
+    regionAnchor: 'trajetoria',
+  },
+  contact: {
+    id: 'contact',
+    title: { pt: 'Contato & Redes', en: 'Contact & Social' },
+    shortLabel: { pt: 'Contato', en: 'Contact' },
+    variant: 'cyber',
+    defaultWidth: 640,
+    defaultHeight: 420,
+    regionId: 'underground-city',
+    regionAnchor: 'contato',
+  },
+  settings: {
+    id: 'settings',
+    title: { pt: 'Configurações do Mundo & Sistema', en: 'World & System Settings' },
+    shortLabel: { pt: 'Config.', en: 'Settings' },
+    variant: 'cyber',
+    defaultWidth: 460,
+    defaultHeight: 430,
+    regionId: 'sky-islands',
+    regionAnchor: 'inicio',
+  },
+};
+
+export const WORLD_ACTION_TO_WINDOW: Record<
+  NonNullable<WorldAssetNode['actionId']>,
+  OSWindowId
+> = {
+  'alfredo-tower': 'welcome',
+  'crt-game': 'crt-game',
+  'ml-lab': 'ml-lab',
+  logscope: 'logscope',
+  projetos: 'projects',
+};
+
+export const REGION_LABELS: Record<WorldRegionId, { pt: string; en: string }> = {
+  'sky-islands': { pt: 'SKY ISLANDS', en: 'SKY ISLANDS' },
+  'sky-descent': { pt: 'SKY DESCENT', en: 'SKY DESCENT' },
+  surface: { pt: 'SURFACE CRT', en: 'SURFACE CRT' },
+  roots: { pt: 'THE ROOTS', en: 'THE ROOTS' },
+  'underground-city': { pt: 'UNDERGROUND CITY', en: 'UNDERGROUND CITY' },
+};

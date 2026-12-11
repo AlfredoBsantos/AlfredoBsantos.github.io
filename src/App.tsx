@@ -1,9 +1,8 @@
-import { MotionConfig } from 'framer-motion';
+import { LazyMotion, MotionConfig, domAnimation } from 'framer-motion';
 import { Suspense, lazy } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
-import { FloatingDock } from './components/originkit/FloatingDock';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { HomePage } from './pages/HomePage';
 
@@ -18,9 +17,13 @@ const NotFoundPage = lazy(() =>
 );
 
 export function AppRoutes() {
+  const location = useLocation();
+  const isWorldHome = location.pathname === '/';
+
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#080D1A] text-slate-100">
-      <Navbar />
+    <div className="min-h-screen overflow-x-clip bg-[#070B14] text-slate-100">
+      {/* Navbar antiga preservada APENAS em rotas independentes (/projetos/:slug, /logscope) */}
+      {!isWorldHome && <Navbar />}
       <Suspense
         fallback={
           <div className="flex min-h-[50vh] items-center justify-center font-mono text-xs text-slate-400">
@@ -35,20 +38,21 @@ export function AppRoutes() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>
-      <Footer />
-      <FloatingDock />
+      {!isWorldHome && <Footer />}
     </div>
   );
 }
 
 export default function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <LanguageProvider>
-        <BrowserRouter>
-          <AppRoutes />
-        </BrowserRouter>
-      </LanguageProvider>
-    </MotionConfig>
+    <LazyMotion features={domAnimation}>
+      <MotionConfig reducedMotion="user">
+        <LanguageProvider>
+          <BrowserRouter>
+            <AppRoutes />
+          </BrowserRouter>
+        </LanguageProvider>
+      </MotionConfig>
+    </LazyMotion>
   );
 }

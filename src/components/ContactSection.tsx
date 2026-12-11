@@ -1,4 +1,5 @@
-import { FileDown, Mail, MessageSquare } from 'lucide-react';
+import { useState } from 'react';
+import { Check, Copy, FileDown, Mail, MessageSquare } from 'lucide-react';
 import { GithubIcon as Github, LinkedinIcon as Linkedin } from './BrandIcons';
 import { SITE_CONFIG } from '../config/site';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -7,6 +8,18 @@ import { MagneticButton } from './originkit/MagneticButton';
 export function ContactSection() {
   const { locale } = useLanguage();
   const { linkedinUrl, email, resumeUrl } = SITE_CONFIG.social;
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const handleCopyEmail = async () => {
+    if (!email) return;
+    try {
+      await navigator.clipboard?.writeText(email);
+    } catch {
+      // Clipboard API may be restricted in non-HTTPS contexts
+    }
+    setCopiedEmail(true);
+    window.setTimeout(() => setCopiedEmail(false), 2200);
+  };
 
   return (
     <section id="contato" className="py-20 md:py-24">
@@ -97,10 +110,32 @@ export function ContactSection() {
               )}
 
               {email ? (
-                <MagneticButton href={`mailto:${email}`} variant="ghost">
-                  <Mail className="h-4 w-4 text-sky-400" aria-hidden="true" />
-                  <span>{locale === 'pt' ? 'Entrar em contato' : 'Send email'}</span>
-                </MagneticButton>
+                <>
+                  <MagneticButton href={`mailto:${email}`} variant="ghost">
+                    <Mail className="h-4 w-4 text-sky-400" aria-hidden="true" />
+                    <span>{email}</span>
+                  </MagneticButton>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/70 px-4 py-3 text-sm font-medium text-slate-200 transition-colors hover:border-sky-400/50 hover:text-sky-200 cursor-pointer"
+                  >
+                    {copiedEmail ? (
+                      <Check className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+                    ) : (
+                      <Copy className="h-4 w-4 text-sky-400" aria-hidden="true" />
+                    )}
+                    <span>
+                      {copiedEmail
+                        ? locale === 'pt'
+                          ? 'E-mail copiado!'
+                          : 'Email copied!'
+                        : locale === 'pt'
+                          ? 'Copiar e-mail'
+                          : 'Copy email'}
+                    </span>
+                  </button>
+                </>
               ) : (
                 <MagneticButton
                   href={`${SITE_CONFIG.githubUrl}`}

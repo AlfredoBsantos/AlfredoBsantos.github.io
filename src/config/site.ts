@@ -29,10 +29,14 @@ export const SITE_CONFIG = {
     darkAgentBotPrivacy: 'https://alfredobsantos.github.io/darkagentbot-legal/privacy.html',
     darkAgentBotRepo: 'https://github.com/AlfredoBsantos/darkagentbot-legal',
   },
-  // Preencher via variáveis de ambiente (VITE_LINKEDIN_URL, VITE_CONTACT_EMAIL, VITE_RESUME_URL) quando confirmados por Alfredo
+  // Dados profissionais públicos autorizados; VITE_RESUME_URL permanece vazio até disponibilização em public/resume/
   social: {
-    linkedinUrl: (import.meta.env.VITE_LINKEDIN_URL as string | undefined) || '',
-    email: (import.meta.env.VITE_CONTACT_EMAIL as string | undefined) || '',
+    linkedinUrl:
+      (import.meta.env.VITE_LINKEDIN_URL as string | undefined) ||
+      'https://www.linkedin.com/in/alfredo-santos-08230121a',
+    email:
+      (import.meta.env.VITE_CONTACT_EMAIL as string | undefined) ||
+      'alfredohenrique199@gmail.com',
     resumeUrl: (import.meta.env.VITE_RESUME_URL as string | undefined) || '',
   },
 } as const;

@@ -19,53 +19,337 @@
 }
 
 html {
-  background-color: var(--bg-primary);
+  background-color: #5eaad0;
   color: #f8fafc;
   font-family: var(--font-sans);
 }
 
-/* Technical blueprint grid background */
-.bg-tech-grid {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
-  background-size: 40px 40px;
+.pixel-art {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
 }
 
-.bg-pixel-grid {
-  background-image:
-    linear-gradient(to right, rgba(224, 248, 120, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(224, 248, 120, 0.08) 1px, transparent 1px);
-  background-size: 16px 16px;
+/* Retro OS Window bevels */
+.retro-bevel-nature {
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.85),
+    inset -2px -2px 0 rgba(164, 160, 134, 0.75),
+    6px 6px 0 rgba(24, 40, 28, 0.28);
 }
 
-/* Subtle CRT scanline overlay for arcade section */
-.arcade-scanlines {
+.retro-bevel-roots {
+  box-shadow:
+    inset 2px 2px 0 rgba(185, 216, 220, 0.18),
+    inset -2px -2px 0 rgba(6, 12, 16, 0.65),
+    6px 6px 0 rgba(4, 9, 14, 0.45);
+}
+
+.retro-bevel-cyber {
+  box-shadow:
+    inset 2px 2px 0 rgba(56, 189, 248, 0.22),
+    inset -2px -2px 0 rgba(4, 8, 18, 0.72),
+    0 12px 32px rgba(4, 10, 24, 0.55);
+}
+
+/* Subtle CRT scanlines */
+.crt-scanlines {
   background-image: repeating-linear-gradient(
     to bottom,
-    rgba(255, 255, 255, 0.025) 0px,
-    rgba(255, 255, 255, 0.025) 1px,
+    rgba(0, 0, 0, 0.14) 0px,
+    rgba(0, 0, 0, 0.14) 1px,
     transparent 1px,
-    transparent 4px
+    transparent 3px
   );
 }
 
-/* Tech stack marquee animation */
-@keyframes marquee-scroll {
-  from {
-    transform: translateX(0);
+/* CRT Power-On animation */
+@keyframes crt-power-on {
+  0% {
+    transform: scaleX(0.05) scaleY(0.02);
+    opacity: 1;
+    background: #ffffff;
   }
-  to {
-    transform: translateX(-50%);
+  45% {
+    transform: scaleX(1) scaleY(0.03);
+    opacity: 1;
+    background: #dff8ff;
+  }
+  80% {
+    transform: scaleX(1) scaleY(1);
+    opacity: 0.75;
+    background: #dff8ff;
+  }
+  100% {
+    transform: scaleX(1) scaleY(1);
+    opacity: 0;
+    background: transparent;
   }
 }
 
-.animate-marquee {
-  animation: marquee-scroll 36s linear infinite;
+.animate-crt-boot {
+  animation: crt-power-on 480ms ease-out forwards;
 }
 
-.animate-marquee:hover {
-  animation-play-state: paused;
+/* Slow ambient cloud drift */
+@keyframes cloud-drift-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(26px, 0, 0);
+  }
+}
+
+@keyframes cloud-drift-reverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-22px, 0, 0);
+  }
+}
+
+.animate-cloud-slow {
+  animation: cloud-drift-slow 24s ease-in-out infinite;
+}
+
+.animate-cloud-reverse {
+  animation: cloud-drift-reverse 30s ease-in-out infinite;
+}
+
+/* Subtle firefly float */
+@keyframes firefly-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.92);
+    opacity: 0.25;
+  }
+  35% {
+    transform: translate3d(12px, -14px, 0) scale(1.08);
+    opacity: 0.95;
+  }
+  70% {
+    transform: translate3d(-8px, -22px, 0) scale(0.98);
+    opacity: 0.55;
+  }
+}
+
+.animate-firefly {
+  animation: firefly-float var(--ff-dur, 7s) ease-in-out infinite;
+  animation-delay: var(--ff-delay, 0s);
+}
+
+/* Tech pulse for luminous roots/signs */
+@keyframes soft-neon-pulse {
+  0%, 100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-neon-pulse {
+  animation: soft-neon-pulse 4s ease-in-out infinite;
+}
+
+/* Checkpoint C.2 — GPU-composited Ambient Animations (isolated from C.1 --parallax-y) */
+@keyframes world-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, var(--amb-amp, -6px), 0);
+  }
+}
+
+@keyframes world-cloud-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(var(--amb-amp, 18px), 0, 0);
+  }
+}
+
+@keyframes world-sway {
+  0%, 100% {
+    transform: rotate(calc(var(--amb-deg, 1.2deg) * -1));
+  }
+  50% {
+    transform: rotate(var(--amb-deg, 1.2deg));
+  }
+}
+
+@keyframes world-mist-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.76;
+  }
+  50% {
+    transform: translate3d(var(--amb-amp, 14px), 0, 0);
+    opacity: 0.98;
+  }
+}
+
+@keyframes world-crystal-pulse {
+  0%, 100% {
+    opacity: 0.88;
+    filter: drop-shadow(0 0 3px var(--amb-tint, rgba(56, 189, 248, 0.35)));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 10px var(--amb-tint, rgba(56, 189, 248, 0.82)));
+  }
+}
+
+@keyframes world-particle-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.9);
+    opacity: 0.25;
+  }
+  40% {
+    transform: translate3d(var(--amb-dx, 10px), var(--amb-amp, -12px), 0) scale(1.06);
+    opacity: 0.95;
+  }
+  75% {
+    transform: translate3d(calc(var(--amb-dx, 10px) * -0.45), calc(var(--amb-amp, -12px) * 1.25), 0) scale(0.96);
+    opacity: 0.55;
+  }
+}
+
+@keyframes world-petal-fall {
+  0% {
+    transform: translate3d(0, -6px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.92;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(var(--amb-dx, 24px), var(--amb-amp, 38px), 0) rotate(135deg);
+    opacity: 0;
+  }
+}
+
+@keyframes world-waterfall-flow {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 64px;
+  }
+}
+
+@keyframes world-cable-energy {
+  0% {
+    background-position: 0 0;
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 0.96;
+  }
+  100% {
+    background-position: 0 48px;
+    opacity: 0.42;
+  }
+}
+
+@keyframes world-neon-pulse {
+  0%, 100% {
+    opacity: 0.32;
+  }
+  50% {
+    opacity: 0.82;
+  }
+}
+
+@keyframes world-crt-sheen {
+  0%, 100% {
+    transform: translate3d(-120%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+  16% {
+    opacity: 0.12;
+  }
+  44% {
+    transform: translate3d(170%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.world-ambient-anim {
+  animation-play-state: running;
+}
+
+.world-ambient-float {
+  animation: world-float var(--amb-dur, 8s) ease-in-out var(--amb-delay, 0s) infinite;
+}
+
+.world-ambient-cloud-drift {
+  animation: world-cloud-drift var(--amb-dur, 70s) ease-in-out var(--amb-delay, 0s) infinite;
+}
+
+.world-ambient-sway,
+.world-ambient-cable-sway {
+  transform-origin: var(--amb-origin, bottom center);
+  animation: world-sway var(--amb-dur, 7s) ease-in-out var(--amb-delay, 0s) infinite;
+}
+
+.world-ambient-mist-drift {
+  animation: world-mist-drift var(--amb-dur, 18s) ease-in-out var(--amb-delay, 0s) infinite;
+}
+
+.world-ambient-crystal-pulse {
+  animation: world-crystal-pulse var(--amb-dur, 5s) ease-in-out var(--amb-delay, 0s) infinite;
+}
+
+.world-ambient-particle-drift {
+  animation: world-particle-drift var(--amb-dur, 7s) ease-in-out var(--amb-delay, 0s) infinite;
+}
+
+.world-ambient-petal-fall {
+  animation: world-petal-fall var(--amb-dur, 8s) ease-in-out var(--amb-delay, 0s) infinite;
+}
+
+.world-ambient-waterfall-flow {
+  animation: world-waterfall-flow var(--amb-dur, 2.2s) linear var(--amb-delay, 0s) infinite;
+}
+
+.world-ambient-cable-energy {
+  animation: world-cable-energy var(--amb-dur, 2.8s) linear var(--amb-delay, 0s) infinite;
+}
+
+.world-ambient-neon-pulse {
+  animation: world-neon-pulse var(--amb-dur, 4.2s) ease-in-out var(--amb-delay, 0s) infinite;
+}
+
+.world-ambient-crt-sheen {
+  animation: world-crt-sheen var(--amb-dur, 9s) ease-in-out var(--amb-delay, 1s) infinite;
+}
+
+[data-ambient-enabled="false"] .world-ambient-anim,
+[data-region-active="false"] .world-ambient-anim {
+  animation-play-state: paused !important;
+}
+
+[data-ambient-enabled="false"] .world-ambient-fx {
+  opacity: 0 !important;
+  animation-play-state: paused !important;
+}
+
+/* Compact spacing when existing sections are hosted inside RetroOSWindow */
+.os-section-embed > section {
+  padding-top: 1.25rem !important;
+  padding-bottom: 1.25rem !important;
+  border-bottom-width: 0 !important;
+}
+
+.os-section-embed > section > div {
+  padding-left: 1rem !important;
+  padding-right: 1rem !important;
 }
 
 /* Focus ring accessibility */
@@ -80,7 +364,13 @@ html {
     scroll-behavior: auto !important;
   }
 
-  .animate-marquee {
+  .animate-cloud-slow,
+  .animate-cloud-reverse,
+  .animate-firefly,
+  .animate-neon-pulse,
+  .animate-crt-boot,
+  .world-ambient-anim,
+  .world-ambient-fx {
     animation: none !important;
   }
 

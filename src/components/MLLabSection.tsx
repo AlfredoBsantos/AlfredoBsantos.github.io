@@ -8,7 +8,7 @@ import {
   ShieldAlert,
   Sparkles,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { SITE_CONFIG } from '../config/site';
 import { useLanguage } from '../i18n/LanguageContext';
 import { GithubIcon as Github } from './BrandIcons';
@@ -153,6 +153,7 @@ export function MLLabSection() {
   const [loadedDemos, setLoadedDemos] = useState<Record<string, boolean>>({});
   const [loadingDemos, setLoadingDemos] = useState<Record<string, boolean>>({});
   const [errorDemos, setErrorDemos] = useState<Record<string, boolean>>({});
+  const [hibernatingDemos, setHibernatingDemos] = useState<Record<string, boolean>>({});
 
   const activeDemo = ML_DEMOS.find((d) => d.id === activeId) || ML_DEMOS[0];
   const embedUrl = `${SITE_CONFIG.mlLab.appBaseUrl}${activeDemo.streamlitPath}${SITE_CONFIG.mlLab.embedQuery}`;
@@ -160,6 +161,15 @@ export function MLLabSection() {
   const isActivated = Boolean(loadedDemos[activeDemo.id]);
   const isLoading = Boolean(loadingDemos[activeDemo.id]);
   const hasError = Boolean(errorDemos[activeDemo.id]);
+  const isHibernating = Boolean(hibernatingDemos[activeDemo.id]);
+
+  useEffect(() => {
+    if (!isActivated || !isLoading) return;
+    const timer = window.setTimeout(() => {
+      setHibernatingDemos((prev) => ({ ...prev, [activeDemo.id]: true }));
+    }, 9000);
+    return () => window.clearTimeout(timer);
+  }, [activeDemo.id, isActivated, isLoading]);
 
   const handleActivate = (id: string) => {
     setErrorDemos((prev) => ({ ...prev, [id]: false }));
@@ -345,20 +355,47 @@ export function MLLabSection() {
               ) : (
                 <>
                   {isLoading && (
-                    <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-slate-950/85 text-center">
+                    <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-slate-950/90 p-5 text-center">
                       <Loader2 className="h-7 w-7 animate-spin text-sky-400" aria-hidden="true" />
-                      <p className="mt-3 font-mono text-xs text-slate-200">
-                        {locale === 'pt'
-                          ? 'Carregando aplicação Streamlit (pode haver cold start)...'
-                          : 'Loading Streamlit application (cold start possible)...'}
+                      <p className="mt-3 max-w-md font-mono text-xs text-slate-200">
+                        {isHibernating
+                          ? locale === 'pt'
+                            ? 'O Streamlit Cloud pode estar acordando da hibernação. Aguarde ou abra diretamente em nova guia:'
+                            : 'Streamlit Cloud may be waking from hibernation. Wait a moment or open directly in a new tab:'
+                          : locale === 'pt'
+                            ? 'Carregando aplicação Streamlit (pode haver cold start)...'
+                            : 'Loading Streamlit application (cold start possible)...'}
                       </p>
+                      {isHibernating && (
+                        <div className="mt-4 flex flex-wrap justify-center gap-2">
+                          <a
+                            href={standaloneUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-lg bg-sky-400 px-3.5 py-2 text-xs font-semibold text-slate-950 hover:bg-sky-300"
+                          >
+                            <span>{locale === 'pt' ? 'Abrir ML Lab externo' : 'Open external ML Lab'}</span>
+                            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                          </a>
+                          <button
+                            type="button"
+                            onClick={() => handleActivate(activeDemo.id)}
+                            className="rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs text-slate-200 hover:border-slate-500 cursor-pointer"
+                          >
+                            {locale === 'pt' ? 'Tentar novamente' : 'Retry'}
+                          </button>
+                        </div>
+                      )}
                     </div>
                   )}
                   <iframe
                     src={embedUrl}
                     title={`${activeDemo.dreamcoreTitle} — Alfredo ML Lab`}
                     loading="lazy"
-                    onLoad={() => setLoadingDemos((prev) => ({ ...prev, [activeDemo.id]: false }))}
+                    onLoad={() => {
+                      setLoadingDemos((prev) => ({ ...prev, [activeDemo.id]: false }));
+                      setHibernatingDemos((prev) => ({ ...prev, [activeDemo.id]: false }));
+                    }}
                     onError={() => {
                       setLoadingDemos((prev) => ({ ...prev, [activeDemo.id]: false }));
                       setErrorDemos((prev) => ({ ...prev, [activeDemo.id]: true }));

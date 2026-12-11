@@ -1,5 +1,5 @@
-import { ExternalLink } from 'lucide-react';
-import { GithubIcon as Github } from './BrandIcons';
+import { ExternalLink, Mail } from 'lucide-react';
+import { GithubIcon as Github, LinkedinIcon as Linkedin } from './BrandIcons';
 import { Link } from 'react-router-dom';
 import { SITE_CONFIG } from '../config/site';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -96,15 +96,37 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} {SITE_CONFIG.brandName} · {SITE_CONFIG.ownerName}
           </p>
-          <a
-            href={SITE_CONFIG.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-slate-400 hover:text-sky-300"
-          >
-            <Github className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>github.com/AlfredoBsantos</span>
-          </a>
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href={SITE_CONFIG.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-slate-400 hover:text-sky-300"
+            >
+              <Github className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>github.com/AlfredoBsantos</span>
+            </a>
+            {SITE_CONFIG.social.linkedinUrl && (
+              <a
+                href={SITE_CONFIG.social.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-slate-400 hover:text-sky-300"
+              >
+                <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>LinkedIn</span>
+              </a>
+            )}
+            {SITE_CONFIG.social.email && (
+              <a
+                href={`mailto:${SITE_CONFIG.social.email}`}
+                className="inline-flex items-center gap-1.5 text-slate-400 hover:text-sky-300"
+              >
+                <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{SITE_CONFIG.social.email}</span>
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </footer>
